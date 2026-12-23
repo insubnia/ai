@@ -47,16 +47,6 @@ for s in "$SRC"/skills/*; do
     link "$s" "$DST/skills/$(basename "$s")"
 done
 
-# third-party skills (needs Node.js); skipped if npx is missing
-if command -v npx >/dev/null 2>&1; then
-    "$SRC/install_skills.sh"
-else
-    echo "skipped skill install: npx not found (install Node.js, then run $SRC/install_skills.sh)"
-fi
-
-# MCP servers from claude/mcp.json, registered at user scope
-if command -v claude >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
-    "$SRC/install_mcp.sh"
-else
-    echo "skipped MCP install: needs claude and jq (then run $SRC/install_mcp.sh)"
-fi
+# skills, MCP servers and plugins from claude/{skills,mcp,plugins}.json
+# (sections whose tools are missing are skipped; see claude/install.sh)
+"$SRC/install.sh"

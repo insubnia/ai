@@ -1,0 +1,8 @@
+{
+  "marketplaces": {
+    "knowledge-work-plugins": "anthropics/knowledge-work-plugins"
+  },
+  "plugins": [
+    "data@knowledge-work-plugins"
+  ]
+}

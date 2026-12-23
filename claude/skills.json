@@ -1,0 +1,6 @@
+{
+  "skills": {
+    "vercel-labs/skills": ["find-skills"],
+    "anthropics/skills": ["skill-creator"]
+  }
+}
