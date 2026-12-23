@@ -46,3 +46,17 @@ for s in "$SRC"/skills/*; do
     [ -e "$s" ] || continue
     link "$s" "$DST/skills/$(basename "$s")"
 done
+
+# third-party skills (needs Node.js); skipped if npx is missing
+if command -v npx >/dev/null 2>&1; then
+    "$SRC/install_skills.sh"
+else
+    echo "skipped skill install: npx not found (install Node.js, then run $SRC/install_skills.sh)"
+fi
+
+# MCP servers from claude/mcp.json, registered at user scope
+if command -v claude >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
+    "$SRC/install_mcp.sh"
+else
+    echo "skipped MCP install: needs claude and jq (then run $SRC/install_mcp.sh)"
+fi
