@@ -23,6 +23,11 @@
     "atlassian": {
       "type": "http",
       "url": "https://mcp.atlassian.com/v2/mcp"
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headersHelper": "t=\"${GITHUB_PERSONAL_ACCESS_TOKEN:-$(security find-generic-password -s github-mcp-pat -w 2>/dev/null)}\"; printf '{\"Authorization\":\"Bearer %s\"}' \"$t\""
     }
   }
 }
