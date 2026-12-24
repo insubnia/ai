@@ -1,8 +1,10 @@
 {
   "marketplaces": {
-    "knowledge-work-plugins": "anthropics/knowledge-work-plugins"
+    "knowledge-work-plugins": "anthropics/knowledge-work-plugins",
+    "claude-plugins-official": "anthropics/claude-plugins-official"
   },
   "plugins": [
-    "data@knowledge-work-plugins"
+    "data@knowledge-work-plugins",
+    "pyright-lsp@claude-plugins-official"
   ]
 }
